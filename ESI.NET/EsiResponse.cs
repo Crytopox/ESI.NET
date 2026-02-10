@@ -41,12 +41,14 @@ namespace ESI.NET
                 if (response.StatusCode != HttpStatusCode.NoContent)
                 {
                     var result = response.Content.ReadAsStringAsync().Result;
+                    var trimmedResult = result?.Trim();
 
                     if (response.StatusCode == HttpStatusCode.OK ||
                         response.StatusCode == HttpStatusCode.Created)
                     {
-                        if ((result.StartsWith("{") && result.EndsWith("}")) || result.StartsWith("[") && result.EndsWith("]"))
-                            Data = JsonConvert.DeserializeObject<T>(result);
+                        if (!string.IsNullOrWhiteSpace(trimmedResult) &&
+                            ((trimmedResult.StartsWith("{") && trimmedResult.EndsWith("}")) || (trimmedResult.StartsWith("[") && trimmedResult.EndsWith("]"))))
+                            Data = JsonConvert.DeserializeObject<T>(trimmedResult);
                         else
                             Message = result;
                     }

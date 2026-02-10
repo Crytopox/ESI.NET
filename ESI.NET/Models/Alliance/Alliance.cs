@@ -18,7 +18,7 @@ namespace ESI.NET.Models.Alliance
         public int ExecutorCorporationId { get; set; }
 
         [JsonProperty("faction_id")]
-        public int FactionId { get; set; }
+        public int? FactionId { get; set; }
 
         [JsonProperty("name")]
         public string Name { get; set; }

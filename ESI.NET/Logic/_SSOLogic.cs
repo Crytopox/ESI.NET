@@ -216,8 +216,7 @@ namespace ESI.NET
                 var url = $"{_config.EsiUrl}/characters/affiliation/?datasource={_config.DataSource.ToEsiValue()}";
                 var body = new StringContent(JsonConvert.SerializeObject(new int[] { authorizedCharacter.CharacterID }), Encoding.UTF8, "application/json");
 
-                var client = new HttpClient();
-                var characterResponse = await client.PostAsync(url, body).ConfigureAwait(false);
+                var characterResponse = await _client.PostAsync(url, body).ConfigureAwait(false);
 
                 if (characterResponse.StatusCode == HttpStatusCode.OK)
                 {
